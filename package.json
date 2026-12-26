@@ -9,6 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/bagel-fat-one": "^6.0.0",
+    "@fontsource/caveat": "^6.0.0",
+    "@fontsource/dm-sans": "^6.0.0",
+    "@fontsource/vt323": "^6.0.0",
+    "@vercel/analytics": "^2.0.1",
     "next": "16.2.4",
     "react": "19.2.4",
     "react-dom": "19.2.4"
