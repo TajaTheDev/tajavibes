@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Avatar, PageShell, Tape } from "@/components/bits";
+import { PageShell, Tape } from "@/components/bits";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -8,7 +8,13 @@ export default function AboutPage() {
     <PageShell current="/about" title="About me" hand="the girl behind the stickers">
       <div className="grid items-start gap-12 md:grid-cols-[auto_1fr]">
         <div className="flex flex-col items-center gap-8">
-          <Avatar size={190} rotate={-6} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/sticker-skip.png"
+            alt="Taja's sticker: skipping in a yellow bobble sweater, sequin skirt and red Mary Janes"
+            className="wiggle h-80 w-auto drop-shadow-[0_10px_12px_rgba(40,10,20,0.35)]"
+            style={{ "--r": "4deg", transform: "rotate(4deg)" } as React.CSSProperties}
+          />
           {/* Taja: replace with a real photo — put it in /public/me.jpg and swap the box below for an <img> */}
           <div className="tilt polaroid relative w-52" style={{ "--r": "4deg" } as React.CSSProperties}>
             <Tape className="-top-3 left-1/2 -translate-x-1/2" rotate={-3} />
