@@ -30,8 +30,15 @@ const hasAvatar = () => {
 export function Avatar({ size = 150, rotate = -4 }: { size?: number; rotate?: number }) {
   const style: CSS = { width: size, height: size, "--r": `${rotate}deg` };
   if (hasAvatar()) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src="/avatar.png" alt="Taja's avatar" className="sticker shrink-0 rounded-full bg-secondary object-cover" style={style} />;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src="/avatar.png"
+        alt="Taja's avatar: a hand-drawn sticker of her with a laptop"
+        className="wiggle shrink-0 object-contain drop-shadow-[0_10px_12px_rgba(40,10,20,0.35)]"
+        style={{ ...style, transform: `rotate(${rotate}deg)` }}
+      />
+    );
   }
   return (
     <span className="sticker shrink-0 rounded-full bg-secondary text-on-secondary flex-col" style={style} aria-label="Taja">

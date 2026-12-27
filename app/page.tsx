@@ -31,7 +31,7 @@ export default async function Home() {
 
           <div className="mt-6 grid items-center gap-8 md:grid-cols-[auto_1fr]">
             <div className="flex items-end gap-4">
-              <Avatar size={150} />
+              <Avatar size={200} />
               <div className="relative mb-2 max-w-[13rem] rotate-2 bg-accent p-3 font-hand text-2xl font-bold leading-tight shadow-md">
                 <Tape className="-top-3 left-8" rotate={-8} />
                 hi, I&apos;m Taja! I vibe code apps &amp; write it all down here.
