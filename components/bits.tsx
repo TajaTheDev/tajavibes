@@ -80,12 +80,21 @@ export function MiniNav({ current }: { current?: string }) {
   );
 }
 
-export function PageShell({ current, title, hand, children }: { current: string; title: string; hand?: string; children: React.ReactNode }) {
+export function PageShell({ current, title, hand, sticker, children }: { current: string; title: string; hand?: string; sticker?: { src: string; alt: string }; children: React.ReactNode }) {
   return (
     <>
       <MiniNav current={current} />
       <main className="mx-auto max-w-5xl px-5 pb-28 pt-8 md:pb-16">
-        <header className="relative mb-10">
+        <header className={`relative mb-10 ${sticker ? "pr-28 md:pr-56" : ""}`}>
+          {sticker && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={sticker.src}
+              alt={sticker.alt}
+              className="wiggle absolute -top-4 right-0 z-10 h-40 w-auto drop-shadow-[0_10px_12px_rgba(40,10,20,0.35)] md:-top-8 md:h-64"
+              style={{ "--r": "5deg", transform: "rotate(5deg)" } as React.CSSProperties}
+            />
+          )}
           <h1 className="font-display text-5xl leading-[0.95] text-primary md:text-7xl" style={{ textShadow: "3px 3px 0 var(--card)" }}>
             {title}
           </h1>

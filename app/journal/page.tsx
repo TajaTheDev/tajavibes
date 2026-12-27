@@ -11,7 +11,9 @@ const moodEmoji: Record<string, string> = { proud: "🏆", stuck: "🫠", tired:
 export default async function JournalPage() {
   const posts = await getPosts();
   return (
-    <PageShell current="/journal" title="Journal" hand="every ship, every broken build, every lesson.">
+    <PageShell current="/journal" title="Journal" hand="every ship, every broken build, every lesson."
+      sticker={{ src: "/sticker-twirl.png", alt: "Taja's sticker: twirling in a yellow bobble sweater and sequin skirt" }}
+    >
       <ol className="space-y-10">
         {posts.map((p, i) => (
           <li key={p.slug}>
