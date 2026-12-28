@@ -4,7 +4,7 @@ import { MiniNav, Footer } from "@/components/bits";
 import { appBySlug, apps } from "@/lib/apps";
 
 export function generateStaticParams() {
-  return apps.map((a) => ({ slug: a.slug }));
+  return apps.filter((a) => a.privacy).map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/privacy/[slug]">): Promise<Metadata> {
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/privacy/[slug]">)
 // Plain, readable page for App Store / Google Play reviewers.
 export default async function PrivacyPage({ params }: PageProps<"/privacy/[slug]">) {
   const app = appBySlug((await params).slug);
-  if (!app) notFound();
+  if (!app?.privacy) notFound();
   return (
     <>
       <MiniNav />

@@ -11,7 +11,7 @@ const bg = ["bg-primary text-on-primary", "bg-secondary text-on-secondary", "bg-
 
 export default function AppsPage() {
   return (
-    <PageShell current="/apps" title="Apps" hand="5 apps in 6 months. Here's the pinboard.">
+    <PageShell current="/apps" title="Apps" hand="5 apps in 6 months, plus what's next. Here's the pinboard.">
       <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 md:gap-10">
         {apps.map((a, i) => (
           <Draggable key={a.slug} className="relative">
@@ -23,7 +23,7 @@ export default function AppsPage() {
               </div>
               <div className="absolute bottom-1.5 left-3 right-3 flex items-center justify-between font-hand text-sm font-bold md:text-lg">
                 <span>{a.status === "live" ? "live ✓" : a.status}</span>
-                <span className="opacity-70">{fmtDate(a.shipBy).replace(/, \d{4}$/, "")}</span>
+                <span className="opacity-70">{a.shipBy ? fmtDate(a.shipBy).replace(/, \d{4}$/, "") : ""}</span>
               </div>
             </Link>
           </Draggable>

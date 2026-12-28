@@ -49,9 +49,11 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
           <div className="mt-6 flex flex-wrap gap-3">
             <StoreButton href={app.appStore} label="App Store" />
             <StoreButton href={app.googlePlay} label="Google Play" />
-            <Link href={`/privacy/${app.slug}`} className="self-center font-hand text-xl font-bold underline decoration-wavy underline-offset-4">
-              privacy policy
-            </Link>
+            {app.privacy && (
+              <Link href={`/privacy/${app.slug}`} className="self-center font-hand text-xl font-bold underline decoration-wavy underline-offset-4">
+                privacy policy
+              </Link>
+            )}
           </div>
         </div>
 
@@ -61,7 +63,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
           <h2 className="font-display text-2xl text-primary">build stats</h2>
           <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-[3px] font-hand text-2xl font-bold leading-[28px]">
             <dt>status</dt><dd>{app.status}</dd>
-            <dt>ship by</dt><dd>{fmtDate(app.shipBy)}</dd>
+            <dt>ship by</dt><dd>{app.shipBy ? fmtDate(app.shipBy) : "date TBD"}</dd>
             <dt>days</dt><dd>{s.days ?? "—"}</dd>
             <dt>hours</dt><dd>{s.hours ?? "—"}</dd>
             <dt>tools</dt><dd>{s.tools?.join(", ") ?? "—"}</dd>

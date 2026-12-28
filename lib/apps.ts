@@ -8,7 +8,7 @@ export type App = {
   replaces: string;
   blurb: string;
   status: "coming soon" | "building" | "in review" | "live";
-  shipBy: string; // YYYY-MM-DD
+  shipBy?: string; // YYYY-MM-DD, leave out until there is a date
   emoji: string;
   appStore?: string;
   googlePlay?: string;
@@ -18,7 +18,8 @@ export type App = {
     tools?: string[];
     hardestBug?: string;
   };
-  privacy: {
+  // Fill in before submitting to the stores. Until then the app has no privacy page.
+  privacy?: {
     collects: string;
     stored: string;
   };
@@ -96,6 +97,33 @@ export const apps: App[] = [
       collects: "Your location while a run is being recorded, plus run history.",
       stored: "On your phone only.",
     },
+  },
+  {
+    slug: "financial-planner",
+    name: "Financial Planner",
+    project: "Financial planner",
+    replaces: "Budget, savings & debt payoff apps",
+    blurb: "Budget, save, track spending, pay off debt and build credit in one place.",
+    status: "coming soon",
+    emoji: "💰",
+  },
+  {
+    slug: "email-cleaner",
+    name: "Email Cleaner",
+    project: "Email cleaner",
+    replaces: "Deleting junk by hand",
+    blurb: "Clears promos, junk mail and old newsletters out of your inbox so you get the space back.",
+    status: "coming soon",
+    emoji: "📧",
+  },
+  {
+    slug: "photo-cleaner",
+    name: "Photo Cleaner",
+    project: "Photo cleaner",
+    replaces: "Scrolling your camera roll to delete stuff",
+    blurb: "Finds the screenshots, blurry photos and junk videos of 10 seconds or less filling up your phone.",
+    status: "coming soon",
+    emoji: "🧹",
   },
 ];
 
