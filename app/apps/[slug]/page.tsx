@@ -41,7 +41,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
     <PageShell current="/apps" title={app.name} hand={`replaces: ${app.replaces}`}>
       <div className="grid gap-10 md:grid-cols-[1.1fr_1fr]">
         <div className="relative">
-          <div className={`tilt polaroid relative ${app.featured ? "polaroid-foil" : ""}`} style={{ "--r": "-3deg" } as React.CSSProperties}>
+          <div className={`tilt polaroid relative ${app.featured ? "polaroid-foil pb-10!" : ""}`} style={{ "--r": "-3deg" } as React.CSSProperties}>
             <Tape className="-top-3 left-6" rotate={-8} />
             <div className="flex aspect-[4/3] items-center justify-center gingham text-8xl">
               {app.featured ? <PlannerArt className="w-[88%]" /> : app.emoji}
