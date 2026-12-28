@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageShell, Tape, fmtDate } from "@/components/bits";
 import Draggable from "@/components/Draggable";
+import PlannerPolaroid from "@/components/PlannerPolaroid";
 import { apps } from "@/lib/apps";
 
 export const metadata: Metadata = { title: "Apps" };
@@ -10,10 +11,17 @@ const rot = ["-4deg", "3deg", "-2deg", "5deg", "-5deg", "2deg"];
 const bg = ["bg-primary text-on-primary", "bg-secondary text-on-secondary", "bg-accent text-ink", "gingham text-ink"];
 
 export default function AppsPage() {
+  const main = apps.find((a) => a.featured);
+  const rest = apps.filter((a) => !a.featured);
   return (
-    <PageShell current="/apps" title="Apps" hand="5 apps in 6 months, plus what's next. Here's the pinboard.">
+    <PageShell current="/apps" title="Apps" hand="1 big planner, 5 apps in 6 months, plus what's next.">
+      {main && (
+        <Draggable className="relative mb-14 md:mb-16">
+          <PlannerPolaroid app={main} />
+        </Draggable>
+      )}
       <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 md:gap-10">
-        {apps.map((a, i) => (
+        {rest.map((a, i) => (
           <Draggable key={a.slug} className="relative">
             <Link href={`/apps/${a.slug}`} className="tilt polaroid relative block" style={{ "--r": rot[i % rot.length] } as React.CSSProperties}>
               <Tape className="-top-3 left-1/2 -translate-x-1/2" rotate={i % 2 ? 4 : -4} />

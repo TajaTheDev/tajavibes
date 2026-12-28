@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageShell, Tape, fmtDate } from "@/components/bits";
+import { PlannerArt } from "@/components/PlannerPolaroid";
 import { appBySlug, apps } from "@/lib/apps";
 import { getPosts } from "@/lib/notion";
 
@@ -40,9 +41,11 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
     <PageShell current="/apps" title={app.name} hand={`replaces: ${app.replaces}`}>
       <div className="grid gap-10 md:grid-cols-[1.1fr_1fr]">
         <div className="relative">
-          <div className="tilt polaroid relative" style={{ "--r": "-3deg" } as React.CSSProperties}>
+          <div className={`tilt polaroid relative ${app.featured ? "polaroid-foil" : ""}`} style={{ "--r": "-3deg" } as React.CSSProperties}>
             <Tape className="-top-3 left-6" rotate={-8} />
-            <div className="flex aspect-[4/3] items-center justify-center gingham text-8xl">{app.emoji}</div>
+            <div className="flex aspect-[4/3] items-center justify-center gingham text-8xl">
+              {app.featured ? <PlannerArt className="w-[88%]" /> : app.emoji}
+            </div>
             <span className="absolute bottom-1.5 left-3 font-hand text-xl font-bold">screenshots coming when it ships</span>
           </div>
           <p className="mt-8 text-lg leading-relaxed">{app.blurb}</p>

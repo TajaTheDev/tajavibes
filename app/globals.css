@@ -76,6 +76,16 @@ body {
   box-shadow: 0 14px 28px -14px rgba(40, 10, 20, .45);
 }
 
+/* gold foil frame for the main project */
+.polaroid-foil {
+  padding: 14px 14px 12px;
+  background: linear-gradient(115deg, #e2b13c 0%, #fff3c4 18%, #d99a2b 36%, #ffe89a 52%, #c98a1f 68%, #fff0b8 84%, #e2b13c 100%);
+  background-size: 220% 100%;
+  box-shadow: 0 0 0 3px #fff, 0 22px 36px -16px rgba(40, 10, 20, .6);
+  animation: foil 9s ease-in-out infinite alternate;
+}
+@keyframes foil { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+
 /* die-cut sticker: thick white border + soft shadow */
 .sticker {
   display: inline-flex;
