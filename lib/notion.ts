@@ -2,7 +2,14 @@
 // Needs NOTION_TOKEN in Vercel env, and App Build HQ shared with the integration.
 // Without a token the site falls back to the local posts in lib/posts.ts.
 
+import { apps } from "./apps";
 import { localPosts } from "./posts";
+
+// Taja's date, so posts and tasks flip over at midnight in Manila.
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Manila" });
+
+// Posts dated in the future stay hidden until their day.
+const isOut = (p: { date: string }) => p.date.slice(0, 10) <= today();
 
 const NOTION_VERSION = "2025-09-03";
 const JOURNAL_DS = "44280f40-9bd0-81dd-8aba-000b273e2c3a";
@@ -65,7 +72,9 @@ export async function getPosts(): Promise<Post[]> {
     filter: { property: "Publish", checkbox: { equals: true } },
     sorts: [{ property: "Date", direction: "descending" }],
   });
-  if (!data) return localPosts;
+  // If Notion is briefly down, fail so the last good version of the page stays up.
+  if (!data && process.env.NOTION_TOKEN) throw new Error("Notion journal unavailable");
+  if (!data) return localPosts.filter(isOut);
   const posts: Post[] = await Promise.all(
     data.results.map(async (r: any) => {
       const p = r.properties;
@@ -86,7 +95,7 @@ export async function getPosts(): Promise<Post[]> {
   );
   // Keep local posts that aren't in Notion yet (e.g. post #1).
   const slugs = new Set(posts.map((x) => x.slug));
-  return [...posts, ...localPosts.filter((l) => !slugs.has(l.slug))].sort((a, b) =>
+  return [...posts, ...localPosts.filter((l) => !slugs.has(l.slug))].filter(isOut).sort((a, b) =>
     b.date.localeCompare(a.date)
   );
 }
@@ -118,25 +127,39 @@ export async function getPost(slug: string): Promise<Post | undefined> {
 
 export type NowNote = { text: string; detail?: string; date?: string };
 
-// "Now" = the App Build HQ task covering today (weekly sprint or daily task).
+const website: NowNote = {
+  text: "tajavibes.com",
+  detail: "The home for everything I vibe code.",
+};
+
+// Only ever returns public copy from lib/apps.ts. Task titles and notes in Notion stay private.
+function publicNow(project: string): NowNote | undefined {
+  if (project.startsWith("TajaTheDev website")) return website;
+  const app =
+    apps.find((a) => a.project === project) ??
+    (project.startsWith("Games") ? apps.find((a) => a.slug === "games") : undefined) ??
+    (project.includes("planner book") ? apps.find((a) => a.featured) : undefined);
+  return app && { text: app.name, detail: app.blurb };
+}
+
+// "Now" = the project behind the App Build HQ task covering today.
 export async function getNow(): Promise<NowNote> {
-  const today = new Date().toISOString().slice(0, 10);
   const data = await notion(`data_sources/${TASKS_DS}/query`, {
     filter: {
       and: [
-        { property: "Date", date: { on_or_before: today } },
+        { property: "Date", date: { on_or_before: today() } },
         { property: "Type", select: { does_not_equal: "Review" } },
+        { property: "Project", relation: { is_not_empty: true } },
       ],
     },
     sorts: [{ property: "Date", direction: "descending" }],
     page_size: 5,
   });
-  const row = data?.results?.[0];
-  if (!row) return { text: "Building tajavibes.com — the home for everything I vibe code.", detail: "Next up: the sun tracker app." };
-  const p = row.properties;
-  return {
-    text: plain(p.Task?.title).replace(/^(SHIP|Sprint|MILESTONE):\s*/i, ""),
-    detail: plain(p["How to"]?.rich_text).split(". ")[0],
-    date: p.Date?.date?.start,
-  };
+  for (const row of data?.results ?? []) {
+    for (const rel of row.properties.Project?.relation ?? []) {
+      const now = publicNow(await projectName(rel.id));
+      if (now) return { ...now, date: row.properties.Date?.date?.start };
+    }
+  }
+  return website;
 }
