@@ -21,4 +21,18 @@ export const localPosts: Post[] = [
       { type: "p", text: "This site changes colors every quarter. This is the Cherry & Sky edition. See you Saturday." },
     ],
   },
+  {
+    slug: "why-am-i-vibing",
+    title: "Why am I Vibing? Why am I Documenting?",
+    date: "2026-12-29",
+    projects: ["TajaTheDev website + build journal"],
+    learned: "I learned that: 1. I procrastinate starting vibe coding projects because of my perceived failure of my first app for homeschooling 2. I need to do plenty micro projects to build confidence, sharpen skills and take away the pressure",
+    mood: "excited",
+    blocks: [
+      { type: "p", text: "Simple. I am a perfectionist and a planner, and I have a tendency of overthinking, over planning, over analyzing and never closing the deal." },
+      { type: "p", text: "I want to make apps and explore the usage of AI without the pressure of doing so for money, notoriety or downloads. I want to build things I actually use, and learn more AI skills and capabilities while I'm at it." },
+      { type: "p", text: "I also want to take control over where my money goes. By recreating these apps, I can use them for free and take pride that they were made just for me!" },
+      { type: "p", text: "I'm also doing this to get over my fear of failure. I feel like my first app for homeschooling was a failure, and that hurts, and it's causing inaction on my part. I need to fail and keep moving forward, not let it stunt my growth." },
+    ],
+  },
 ];
