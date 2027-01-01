@@ -9,6 +9,7 @@ type CSS = React.CSSProperties & Record<`--${string}`, string>;
 const stickers = [
   { href: "/apps", label: "Apps", sub: "things I built", cls: "bg-primary text-on-primary rounded-full w-36 h-36 md:w-44 md:h-44", r: "-8deg" },
   { href: "/journal", label: "Journal", sub: "the build diary", cls: "bg-secondary text-on-secondary rounded-[28px] w-40 h-28 md:w-48 md:h-32", r: "5deg" },
+  { href: "/mommy-and-me", label: "Mommy & Me", sub: "built together", cls: "bg-primary text-on-primary rounded-[46%_54%_48%_52%/56%_52%_48%_44%] w-44 h-32 md:w-56 md:h-36", r: "4deg" },
   { href: "/prints", label: "3D Prints", sub: "coming soon", cls: "bg-accent text-ink rounded-[40%_60%_55%_45%/50%_45%_55%_50%] w-36 h-32 md:w-44 md:h-36", r: "-4deg" },
   { href: "/now", label: "Now", sub: "this week", cls: "bg-card text-primary rounded-full w-28 h-28 md:w-32 md:h-32 gingham", r: "10deg" },
   { href: "/about", label: "About", sub: "hi, it's me", cls: "bg-ink text-card rounded-[22px] w-36 h-24 md:w-40 md:h-28", r: "-6deg" },
