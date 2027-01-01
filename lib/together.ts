@@ -1,4 +1,4 @@
-// Projects for the Mommy & Me page. Add one here when it is finished.
+// Projects for the Mommy & Me page.
 //
 // PRIVACY RULES (this site and this repo are public):
 // - Say "my co-builder". No name, nickname, face, voice, age, school or location.
@@ -9,12 +9,12 @@ export type TogetherProject = {
   slug: string;
   name: string;
   tagline: string;
+  status: "coming soon" | "done";
   idea: string;
-  made: string;
+  made?: string; // fill in when it is done. The note stays hidden until then.
   realLife: string; // the true facts behind it
-  learned?: string; // fill in after you finish. The note stays hidden until then.
+  learned?: string; // same, hidden until you fill it in
   emoji: string;
-  playable?: boolean;
 };
 
 export const togetherProjects: TogetherProject[] = [
@@ -22,11 +22,10 @@ export const togetherProjects: TogetherProject[] = [
     slug: "germs-vs-white-blood-cells",
     name: "Germs vs. White Blood Cells",
     tagline: "pick a team. fight for the baby.",
-    idea: "Babies put everything in their mouths, and that lets germs in. So what if you could jump inside and fight? You can be the germs or the white blood cells, and you battle for your team.",
-    made: "A fighting game with one arena, two teams and two endings. If the germs win, the baby gets sick. If the white blood cells win, the baby stays healthy.",
+    status: "coming soon",
+    idea: "Babies put everything in their mouths, and that lets germs in. So what if you could jump inside and fight? You can be the germs or the white blood cells, and you battle for your team. If the germs win, the baby gets sick. If the white blood cells win, the baby stays healthy.",
     realLife: "White blood cells are part of your immune system. They travel in your blood, find germs and destroy them. Washing hands and toys helps because fewer germs get in to begin with.",
     emoji: "🦠",
-    playable: true,
   },
 ];
 

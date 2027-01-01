@@ -2,16 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageShell, Tape } from "@/components/bits";
-import TogetherArt from "@/components/TogetherArt";
-import GermGame from "@/components/games/GermGame";
 import { togetherBySlug, togetherProjects } from "@/lib/together";
 
 export const revalidate = 3600; // keeps the quarterly colors current
-
-// Playable projects: match the slug in lib/together.ts to its game.
-const games: Record<string, React.ComponentType> = {
-  "germs-vs-white-blood-cells": GermGame,
-};
 
 export function generateStaticParams() {
   return togetherProjects.map((p) => ({ slug: p.slug }));
@@ -35,19 +28,20 @@ function Note({ title, children, tilt }: { title: string; children: React.ReactN
 export default async function TogetherProjectPage({ params }: PageProps<"/mommy-and-me/[slug]">) {
   const project = togetherBySlug((await params).slug);
   if (!project) notFound();
-  const GameView = games[project.slug];
 
   return (
     <PageShell current="/mommy-and-me" title={project.name} hand={project.tagline}>
       <div className="grid items-start gap-12 md:grid-cols-[1.1fr_1fr]">
-        {GameView ? <GameView /> : (
-          <div className="polaroid"><TogetherArt project={project} className="aspect-[4/3] w-full gingham" /></div>
-        )}
+        <div className="tilt polaroid relative" style={{ "--r": "-2deg" } as React.CSSProperties}>
+          <Tape className="-top-3 left-1/2 -translate-x-1/2" rotate={-4} />
+          <div className="flex aspect-[4/3] items-center justify-center gingham text-9xl" aria-hidden>{project.emoji}</div>
+          <span className="absolute bottom-1 left-3 font-hand text-xl font-bold">{project.status === "done" ? "done ✓" : project.status}</span>
+        </div>
         <div className="grid gap-9">
           <Note title="the idea" tilt={1}>{project.idea}</Note>
-          <Note title="what we made" tilt={-1}>{project.made}</Note>
-          <Note title="in real life" tilt={1}>{project.realLife}</Note>
-          {project.learned && <Note title="what we learned" tilt={-1}>{project.learned}</Note>}
+          {project.made && <Note title="what we made" tilt={-1}>{project.made}</Note>}
+          <Note title="in real life" tilt={-1}>{project.realLife}</Note>
+          {project.learned && <Note title="what we learned" tilt={1}>{project.learned}</Note>}
           <Link href="/mommy-and-me" className="font-hand text-2xl font-bold underline decoration-wavy underline-offset-4">back to Mommy &amp; Me</Link>
         </div>
       </div>

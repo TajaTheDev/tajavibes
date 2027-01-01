@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageShell, Tape } from "@/components/bits";
 import Draggable from "@/components/Draggable";
-import TogetherArt from "@/components/TogetherArt";
 import { ideaJar, togetherProjects } from "@/lib/together";
 
 export const revalidate = 3600; // keeps the quarterly colors current
@@ -24,10 +23,10 @@ export default function MommyAndMePage() {
             <Draggable key={p.slug} className="relative">
               <Link href={`/mommy-and-me/${p.slug}`} className="tilt polaroid relative block pb-4!" style={{ "--r": rot[i % rot.length] } as React.CSSProperties}>
                 <Tape className="-top-3 left-1/2 -translate-x-1/2" rotate={i % 2 ? 4 : -4} />
-                <TogetherArt project={p} className="aspect-[4/3] w-full gingham" />
+                <div className="flex aspect-[4/3] items-center justify-center gingham text-8xl" aria-hidden>{p.emoji}</div>
                 <h2 className="mt-3 font-display text-2xl leading-tight text-primary">{p.name}</h2>
                 <p className="font-hand text-xl font-bold leading-tight">{p.tagline}</p>
-                <span className="mt-2 inline-block font-pixel text-xl underline underline-offset-4">{p.playable ? "play it" : "see it"}</span>
+                <span className="mt-2 inline-block font-pixel text-xl">{p.status === "done" ? "done ✓" : p.status}</span>
               </Link>
             </Draggable>
           ))}
