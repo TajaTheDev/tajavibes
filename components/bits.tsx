@@ -51,9 +51,10 @@ export function Avatar({ size = 150, rotate = -4 }: { size?: number; rotate?: nu
 const sections = [
   { href: "/apps", label: "Apps", shape: "rounded-full" },
   { href: "/journal", label: "Journal", shape: "rounded-[18px]" },
-  { href: "/prints", label: "3D", shape: "rounded-full" },
-  { href: "/now", label: "Now", shape: "rounded-[18px]" },
-  { href: "/about", label: "About", shape: "rounded-full" },
+  { href: "/mommy-and-me", label: "Mommy & Me", shape: "rounded-full" },
+  { href: "/prints", label: "3D", shape: "rounded-[18px]" },
+  { href: "/now", label: "Now", shape: "rounded-full" },
+  { href: "/about", label: "About", shape: "rounded-[18px]" },
 ];
 
 // Mini sticker strip for inner pages: a fixed bar on phones, a top row on desktop.

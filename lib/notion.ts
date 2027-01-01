@@ -5,8 +5,8 @@
 import { apps } from "./apps";
 import { localPosts } from "./posts";
 
-// Taja's date, so posts and tasks flip over at midnight in Manila.
-const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Manila" });
+// Posts and tasks flip over at midnight in SITE_TIMEZONE (set it in Vercel env, UTC if it is missing).
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: process.env.SITE_TIMEZONE || "UTC" });
 
 // Posts dated in the future stay hidden until their day.
 const isOut = (p: { date: string }) => p.date.slice(0, 10) <= today();

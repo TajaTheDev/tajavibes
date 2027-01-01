@@ -25,7 +25,7 @@ export default function AboutPage() {
         <div className="relative paper-card torn p-7 pb-12 text-lg leading-relaxed">
           <Tape className="-top-3 right-10" rotate={7} />
           <p>
-            Hi, I&apos;m <strong>Taja Moxey</strong>. I&apos;m a mom of two, a homeschooler and a serial founder. I&apos;ve run a
+            Hi, I&apos;m <strong>Taja Moxey</strong>. I&apos;m a mom of two and a serial founder. I&apos;ve run a
             cleaning business, a painting business and a cabinetry company, and these days I build products online.
           </p>
           <p className="mt-4">
